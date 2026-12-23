@@ -1,0 +1,28 @@
+[package]
+name = "amesio"
+version = "1.0.8"
+edition = "2021"
+authors = ["Amesio <support+open-source@amesio.com>"]
+description = "Rust SDK for the Amesio API"
+license = "Apache-2.0"
+homepage = "https://amesio.com/business/docs/sdks/rust"
+repository = "https://github.com/amesio/amesio-rust"
+
+[lib]
+name = "amesio_sdk"
+path = "src/lib.rs"
+
+# reqwest's default TLS backend is native-tls, which pulls the openssl crate and
+# its advisories (RUSTSEC-2025-0004, RUSTSEC-2026-0463..0479) into every
+# consumer. rustls on the operating system's root store keeps certificate trust
+# where native-tls had it; the rest restores the default features (review DEPX-11).
+# regex below 1.5.5 carries RUSTSEC-2022-0013 (review DEPX-12).
+# Every version is exact (`=`): a bare "1" is a caret range in Cargo.
+[dependencies]
+reqwest = { version = "=0.12.28", default-features = false, features = ["blocking", "json", "rustls-tls-native-roots", "charset", "http2", "system-proxy"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+regex = "=1.13.2"
+thiserror = "=1.0.69"
+percent-encoding = "=2.3.2"
+uuid = { version = "=1.29.3", features = ["v4"] }
